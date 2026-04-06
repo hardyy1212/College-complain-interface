@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Complaint Portal | Submit Complaint</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-page="submit">
+  <header class="topbar">
+    <div class="brand-wrap">
+      <span class="brand-mark" aria-hidden="true">📘</span>
+      <div>
+        <p class="brand-kicker">Academic Prototype</p>
+        <h1 class="brand-title">College Complaint Interface</h1>
+      </div>
+    </div>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <a class="nav-link" data-page="dashboard" href="dashboard.html">Dashboard</a>
+      <a class="nav-link" data-page="submit" href="submit.html">Submit</a>
+      <a class="nav-link" data-page="track" href="track.html">Track</a>
+      <a class="nav-link" data-page="walkthrough" href="walkthrough.html">Walkthrough Test</a>
+    </nav>
+
+    <div class="user-controls">
+      <span class="user-pill">👤 <span class="js-user-name">User</span></span>
+      <button class="btn btn-ghost js-logout" type="button">Logout</button>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <section class="panel">
+      <div class="section-title-row">
+        <h2>Submit Complaint</h2>
+        <p>Use icon cards for category selection and provide complete issue details for faster resolution.</p>
+      </div>
+
+      <form id="complaintForm" class="form-grid" novalidate>
+        <label for="complaintName">Name</label>
+        <input id="complaintName" type="text" readonly>
+
+        <label for="complaintEmail">Email</label>
+        <input id="complaintEmail" type="email" readonly>
+
+        <label>Category (Icon-Based Selection)</label>
+        <div id="categoryGrid" class="category-grid" role="radiogroup" aria-label="Complaint category"></div>
+
+        <label for="complaintDescription">Description</label>
+        <textarea id="complaintDescription" rows="4" placeholder="Describe the issue clearly" required></textarea>
+
+        <label for="complaintLocation">Location</label>
+        <input id="complaintLocation" type="text" placeholder="e.g., Block B, 2nd Floor" required>
+
+        <div class="form-row-2">
+          <div>
+            <label for="complaintPriority">Priority</label>
+            <select id="complaintPriority" required>
+              <option value="">Select priority</option>
+              <option value="Low">Low</option>
+              <option value="Medium">Medium</option>
+              <option value="High">High</option>
+              <option value="Urgent">Urgent</option>
+            </select>
+          </div>
+          <div>
+            <label for="complaintIssueArea">Issue Area</label>
+            <select id="complaintIssueArea" required>
+              <option value="">Select issue area</option>
+              <option value="Classroom">Classroom</option>
+              <option value="Hostel">Hostel</option>
+              <option value="Lab">Lab</option>
+              <option value="Library">Library</option>
+              <option value="Cafeteria">Cafeteria</option>
+              <option value="Campus Common Area">Campus Common Area</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div>
+            <label for="complaintPreferredDate">Preferred Resolution Date (Optional)</label>
+            <input id="complaintPreferredDate" type="date">
+          </div>
+          <div>
+            <label for="complaintAttachment">Image / Document Link (Optional)</label>
+            <input id="complaintAttachment" type="url" placeholder="https://...">
+          </div>
+        </div>
+
+        <label class="check-row" for="complaintAnonymous">
+          <input id="complaintAnonymous" type="checkbox">
+          <span>Submit anonymously to other users (admin can still verify account)</span>
+        </label>
+
+        <button class="btn btn-primary" type="submit">Submit Complaint</button>
+      </form>
+    </section>
+
+    <section id="submitResult" class="panel hidden" aria-live="polite">
+      <h3>Complaint Submitted Successfully</h3>
+      <p>Your Complaint ID is: <strong id="newComplaintId">-</strong></p>
+      <p id="submitRedirectText" class="caption"></p>
+      <div class="action-row">
+        <a id="trackNewComplaintLink" class="btn btn-secondary" href="track.html">Track This Complaint</a>
+        <a class="btn btn-ghost" href="dashboard.html">Back to Dashboard</a>
+      </div>
+    </section>
+  </main>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

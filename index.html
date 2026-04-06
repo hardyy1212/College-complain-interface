@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Complaint Portal | Login</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-page="login">
+  <header class="topbar">
+    <div class="brand-wrap">
+      <span class="brand-mark" aria-hidden="true">📘</span>
+      <div>
+        <p class="brand-kicker">Academic Prototype</p>
+        <h1 class="brand-title">College Complaint Interface</h1>
+      </div>
+    </div>
+  </header>
+
+  <main class="container auth-main">
+    <section class="panel auth-panel">
+      <div class="panel-head">
+        <h2>Welcome</h2>
+        <p>Use Sign In if you already have an account, or Sign Up with your campus details if you are a first-time user.</p>
+      </div>
+
+      <nav class="nav-links" aria-label="Authentication mode">
+        <a id="showSignInTab" class="nav-link is-active" href="#" role="button" aria-controls="signInForm" aria-selected="true">Sign In</a>
+        <a id="showSignUpTab" class="nav-link" href="#" role="button" aria-controls="signUpForm" aria-selected="false">Sign Up</a>
+      </nav>
+
+      <form id="signInForm" class="form-grid" novalidate>
+        <label for="signInEmail">College Email</label>
+        <input id="signInEmail" name="email" type="email" placeholder="you@college.edu" autocomplete="email" required>
+
+        <label for="signInPassword">Password</label>
+        <input id="signInPassword" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+
+        <label class="check-row" for="rememberSession">
+          <input id="rememberSession" name="rememberSession" type="checkbox">
+          <span>Keep me signed in for 30 days</span>
+        </label>
+
+        <button class="btn btn-primary" type="submit">Sign In to Dashboard</button>
+        <p class="caption">New here? <a id="switchToSignUp" href="#">Sign Up</a></p>
+      </form>
+
+      <form id="signUpForm" class="form-grid hidden" novalidate>
+        <label for="signUpName">Full Name</label>
+        <input id="signUpName" name="name" type="text" placeholder="Enter your full name" autocomplete="name" required>
+
+        <div class="form-row-2">
+          <div>
+            <label for="signUpEmail">College Email</label>
+            <input id="signUpEmail" name="email" type="email" placeholder="you@college.edu" autocomplete="email" required>
+          </div>
+          <div>
+            <label for="signUpPhone">Phone Number</label>
+            <input id="signUpPhone" name="phone" type="tel" placeholder="10-digit mobile" autocomplete="tel" required>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div>
+            <label for="signUpDepartment">Department</label>
+            <select id="signUpDepartment" name="department" required>
+              <option value="">Select department</option>
+              <option value="Computer Science">Computer Science</option>
+              <option value="Electronics">Electronics</option>
+              <option value="Mechanical">Mechanical</option>
+              <option value="Civil">Civil</option>
+              <option value="Administration">Administration</option>
+              <option value="Hostel">Hostel</option>
+            </select>
+          </div>
+          <div>
+            <label for="signUpRole">Role</label>
+            <select id="signUpRole" name="role" required>
+              <option value="">Select role</option>
+              <option value="Student">Student</option>
+              <option value="Faculty">Faculty</option>
+              <option value="Staff">Staff</option>
+            </select>
+          </div>
+        </div>
+
+        <label for="signUpCollegeId">College ID (Roll No / Employee ID)</label>
+        <input id="signUpCollegeId" name="collegeId" type="text" placeholder="e.g., CSE23B104 or EMP017" required>
+
+        <div class="form-row-2">
+          <div>
+            <label for="signUpPassword">Create Password</label>
+            <input id="signUpPassword" name="password" type="password" placeholder="Minimum 8 characters" autocomplete="new-password" required>
+            <p id="passwordStrengthText" class="caption">Use upper, lower, number, and symbol for a stronger password.</p>
+          </div>
+          <div>
+            <label for="signUpConfirmPassword">Confirm Password</label>
+            <input id="signUpConfirmPassword" name="confirmPassword" type="password" placeholder="Re-enter password" autocomplete="new-password" required>
+          </div>
+        </div>
+
+        <label class="check-row" for="acceptPolicy">
+          <input id="acceptPolicy" name="acceptPolicy" type="checkbox" required>
+          <span>I agree to use this portal for genuine campus service issues only.</span>
+        </label>
+
+        <button class="btn btn-secondary" type="submit">Create Account</button>
+        <p class="caption">Already have an account? <a id="switchToSignIn" href="#">Sign In</a></p>
+      </form>
+
+      <div class="subtle-row">
+        <button id="resetDemoData" class="btn btn-ghost" type="button">Reset Local Demo Data</button>
+      </div>
+    </section>
+
+    <section class="panel objective-panel">
+      <h2>Project Objective</h2>
+      <p>
+        This web app transforms a paper prototype into a working complaint registration interface and validates
+        usability using guided user walkthrough testing.
+      </p>
+      <ul class="feature-list">
+        <li>Role-based account onboarding with required campus details</li>
+        <li>Complaint submission with category, priority, and issue area</li>
+        <li>Dashboard filters, activity feed, and quick analytics</li>
+        <li>Walkthrough test with measurable usability metrics</li>
+      </ul>
+
+      <div class="info-card">
+        <h3>Demo Tip</h3>
+        <p>Sign up once, then sign in using your college email and password. Use Reset Local Demo Data to clear all accounts and complaints.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

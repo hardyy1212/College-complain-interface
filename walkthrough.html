@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Complaint Portal | Walkthrough Test</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-page="walkthrough">
+  <header class="topbar">
+    <div class="brand-wrap">
+      <span class="brand-mark" aria-hidden="true">📘</span>
+      <div>
+        <p class="brand-kicker">Academic Prototype</p>
+        <h1 class="brand-title">College Complaint Interface</h1>
+      </div>
+    </div>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <a class="nav-link" data-page="dashboard" href="dashboard.html">Dashboard</a>
+      <a class="nav-link" data-page="submit" href="submit.html">Submit</a>
+      <a class="nav-link" data-page="track" href="track.html">Track</a>
+      <a class="nav-link" data-page="walkthrough" href="walkthrough.html">Walkthrough Test</a>
+    </nav>
+
+    <div class="user-controls">
+      <span class="user-pill">👤 <span class="js-user-name">User</span></span>
+      <button class="btn btn-ghost js-logout" type="button">Logout</button>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <section class="panel hero-panel">
+      <h2>User Walkthrough Test Mode</h2>
+      <p>Task: Complete this flow - Go to Submit, submit a WiFi complaint, go to Track, and track the same complaint ID.</p>
+      <div class="action-row">
+        <button id="startWalkthroughBtn" class="btn btn-primary" type="button">Start Walkthrough Test</button>
+        <p class="timer-text">Elapsed Time: <span id="walkthroughTimer">00:00</span></p>
+      </div>
+    </section>
+
+    <section id="walkthroughSession" class="panel hidden" aria-live="polite">
+      <div class="section-title-row">
+        <h3>Guided Steps</h3>
+        <p>Complete all steps in order. Wrong category, wrong complaint ID, or out-of-order actions count as mistakes.</p>
+      </div>
+
+      <div id="walkthroughSteps" class="step-grid">
+        <article id="walkStep1" class="step-card">
+          <h4>Step 1: Go to Submit Page</h4>
+          <p class="caption">Navigate to Submit page to begin complaint entry.</p>
+          <a class="btn btn-ghost" href="submit.html">Go to Submit</a>
+        </article>
+
+        <article id="walkStep2" class="step-card">
+          <h4>Step 2: Submit WiFi Complaint</h4>
+          <p class="caption">On Submit page, choose WiFi and create complaint.</p>
+        </article>
+
+        <article id="walkStep3" class="step-card">
+          <h4>Step 3: Go to Track Page</h4>
+          <p class="caption">Navigate to Track page after submission.</p>
+          <a class="btn btn-ghost" href="track.html">Go to Track</a>
+        </article>
+
+        <article id="walkStep4" class="step-card">
+          <h4>Step 4: Track Submitted Complaint</h4>
+          <p class="caption">Use the generated complaint ID on Track page to finish the task.</p>
+        </article>
+      </div>
+
+      <section class="panel inset-panel">
+        <div class="section-title-row">
+          <h4>Walkthrough Session Status</h4>
+        </div>
+        <div id="walkthroughLiveStatus" class="details-grid"></div>
+
+        <label for="walkthroughRating">Rate Usability (1 to 5)</label>
+        <select id="walkthroughRating">
+          <option value="1">1 - Very Difficult</option>
+          <option value="2">2 - Difficult</option>
+          <option value="3">3 - Neutral</option>
+          <option value="4" selected>4 - Easy</option>
+          <option value="5">5 - Very Easy</option>
+        </select>
+      </section>
+
+      <section id="walkthroughResult" class="panel inset-panel hidden"></section>
+    </section>
+
+    <section class="panel">
+      <div class="section-title-row">
+        <h3>Usability Metrics Panel</h3>
+        <button id="clearWalkthroughData" class="btn btn-ghost" type="button">Clear Metrics History</button>
+      </div>
+      <div id="walkthroughMetrics" class="metrics-grid"></div>
+    </section>
+  </main>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

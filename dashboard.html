@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Complaint Portal | Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-page="dashboard">
+  <header class="topbar">
+    <div class="brand-wrap">
+      <span class="brand-mark" aria-hidden="true">📘</span>
+      <div>
+        <p class="brand-kicker">Academic Prototype</p>
+        <h1 class="brand-title">College Complaint Interface</h1>
+      </div>
+    </div>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <a class="nav-link" data-page="dashboard" href="dashboard.html">Dashboard</a>
+      <a class="nav-link" data-page="submit" href="submit.html">Submit</a>
+      <a class="nav-link" data-page="track" href="track.html">Track</a>
+      <a class="nav-link" data-page="walkthrough" href="walkthrough.html">Walkthrough Test</a>
+    </nav>
+
+    <div class="user-controls">
+      <span class="user-pill">👤 <span class="js-user-name">User</span></span>
+      <button class="btn btn-ghost js-logout" type="button">Logout</button>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <section class="panel hero-panel">
+      <h2>Complaint Dashboard</h2>
+      <p>View submitted complaints, monitor workflow status, and manage complaint operations quickly.</p>
+      <div class="action-row">
+        <a href="submit.html" class="btn btn-primary">New Complaint</a>
+        <a href="track.html" class="btn btn-secondary">Track by ID</a>
+        <a href="walkthrough.html" class="btn btn-ghost">Run Walkthrough Test</a>
+        <button class="btn btn-ghost js-export-complaints" type="button">Export Complaints JSON</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-title-row">
+        <h3>My Account Snapshot</h3>
+        <p class="caption">Auto-populated from your sign-up details.</p>
+      </div>
+      <div id="profileSummary" class="details-grid"></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-title-row">
+        <h3>Operational Snapshot</h3>
+      </div>
+      <div id="dashboardMetrics" class="metrics-grid"></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-title-row">
+        <h3>Filter Complaints</h3>
+        <p class="caption">Search and narrow down by status, category, and priority.</p>
+      </div>
+      <form id="dashboardFilters" class="filter-grid" novalidate>
+        <div>
+          <label for="filterSearch">Search ID / Description</label>
+          <input id="filterSearch" type="text" placeholder="Search by ID, location, description">
+        </div>
+        <div>
+          <label for="filterStatus">Status</label>
+          <select id="filterStatus">
+            <option value="all">All Statuses</option>
+            <option value="Submitted">Submitted</option>
+            <option value="Under Review">Under Review</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Resolved">Resolved</option>
+          </select>
+        </div>
+        <div>
+          <label for="filterCategory">Category</label>
+          <select id="filterCategory">
+            <option value="all">All Categories</option>
+            <option value="wifi">WiFi</option>
+            <option value="electricity">Electricity</option>
+            <option value="plumbing">Plumbing</option>
+            <option value="infrastructure">Infrastructure</option>
+            <option value="others">Others</option>
+          </select>
+        </div>
+        <div>
+          <label for="filterPriority">Priority</label>
+          <select id="filterPriority">
+            <option value="all">All Priorities</option>
+            <option value="Low">Low</option>
+            <option value="Medium">Medium</option>
+            <option value="High">High</option>
+            <option value="Urgent">Urgent</option>
+          </select>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="section-title-row">
+        <h3>Category Distribution</h3>
+        <p class="caption">Counts by complaint category.</p>
+      </div>
+      <div id="categorySummary" class="category-summary-grid"></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-title-row">
+        <h3>Latest Complaint</h3>
+        <p class="caption">Most recently submitted complaint appears here for quick review.</p>
+      </div>
+      <div id="latestComplaint" class="track-details"></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-title-row">
+        <h3>All Complaints</h3>
+        <p class="caption">Filtered card view with status timeline and admin simulation controls.</p>
+      </div>
+      <div id="complaintList" class="complaint-grid"></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-title-row">
+        <h3>Recent Activity</h3>
+        <p class="caption">Latest submissions and status updates.</p>
+      </div>
+      <div id="activityFeed" class="activity-feed"></div>
+    </section>
+  </main>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

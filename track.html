@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Complaint Portal | Track Complaint</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-page="track">
+  <header class="topbar">
+    <div class="brand-wrap">
+      <span class="brand-mark" aria-hidden="true">📘</span>
+      <div>
+        <p class="brand-kicker">Academic Prototype</p>
+        <h1 class="brand-title">College Complaint Interface</h1>
+      </div>
+    </div>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <a class="nav-link" data-page="dashboard" href="dashboard.html">Dashboard</a>
+      <a class="nav-link" data-page="submit" href="submit.html">Submit</a>
+      <a class="nav-link" data-page="track" href="track.html">Track</a>
+      <a class="nav-link" data-page="walkthrough" href="walkthrough.html">Walkthrough Test</a>
+    </nav>
+
+    <div class="user-controls">
+      <span class="user-pill">👤 <span class="js-user-name">User</span></span>
+      <button class="btn btn-ghost js-logout" type="button">Logout</button>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <section class="panel">
+      <div class="section-title-row">
+        <h2>Track Complaint</h2>
+        <p>Enter your complaint ID to view details, priority, workflow timeline, and history.</p>
+      </div>
+
+      <form id="trackForm" class="inline-form" novalidate>
+        <label class="sr-only" for="trackComplaintId">Complaint ID</label>
+        <input id="trackComplaintId" type="text" placeholder="Enter Complaint ID (e.g., CMP-...)" required>
+        <button class="btn btn-primary" type="submit">Track</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="section-title-row">
+        <h3>My Recent Complaint IDs</h3>
+        <p class="caption">Click any ID to auto-fill and track instantly.</p>
+      </div>
+      <div id="recentComplaintIds" class="chip-row"></div>
+    </section>
+
+    <section id="trackResult" class="panel hidden" aria-live="polite"></section>
+
+    <section id="trackEmptyState" class="panel empty-state" aria-live="polite">
+      <h3>Enter ID to view complaint</h3>
+      <p>Use a valid complaint ID to see details, workflow timeline, and status progress.</p>
+    </section>
+  </main>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
